@@ -1,0 +1,15 @@
+# Database only, for running the app from your IDE / `mvn spring-boot:run`:
+#   docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: opspilot
+      POSTGRES_USER: opspilot
+      POSTGRES_PASSWORD: opspilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - opspilot-dev-db:/var/lib/postgresql/data
+volumes:
+  opspilot-dev-db:

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidents - OpsPilot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/opspilot.css" rel="stylesheet">
+</head>
+<body class="op-hidden" data-page="incidents" data-title="Incidents" data-roles="">
+<div id="page-content">
+<div class="op-page-h"><div><h2>Incident management</h2><div class="text-muted">Search, filter, assign and update incidents</div></div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary btn-sm d-none" id="btnNew"><i class="fa-solid fa-plus me-1"></i>New incident</button></div></div>
+<div class="op-card">
+  <div class="op-filter">
+    <div style="flex:2;min-width:220px"><label class="form-label">Search</label><input class="form-control" id="fSearch" placeholder="Title, reference or service..."></div>
+    <div><label class="form-label">Priority</label><select class="form-select" id="fPriority"></select></div>
+    <div><label class="form-label">Status</label><select class="form-select" id="fStatus"></select></div>
+    <div><label class="form-label">Service</label><select class="form-select" id="fService"></select></div>
+    <div><label class="form-label">Engineer</label><select class="form-select" id="fEngineer"></select></div>
+    <div class="d-flex align-items-center gap-2 pb-2"><div class="form-check mb-0"><input type="checkbox" class="form-check-input" id="fOpen"><label class="form-check-label" for="fOpen">Open only</label></div>
+      <div class="form-check mb-0 d-none" id="mineWrap"><input type="checkbox" class="form-check-input" id="fMine"><label class="form-check-label" for="fMine">Assigned to me</label></div></div>
+    <div><button class="btn btn-light" id="fClear">Clear</button></div>
+  </div>
+  <div class="table-responsive"><table class="table op-table" id="tbl"><thead><tr>
+    <th class="sortable" data-sort="refNo">Incident</th><th class="sortable" data-sort="priority">Priority</th><th class="sortable" data-sort="status">Status</th><th>SLA</th>
+    <th>Assigned to</th><th class="sortable" data-sort="alertCount">Alerts</th><th class="sortable" data-sort="createdAt">Created</th><th class="text-end">Actions</th></tr></thead>
+    <tbody id="body"></tbody></table></div>
+  <div id="pager"></div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/incident-actions.js"></script>
+<script src="js/incidents.js"></script>
+</body>
+</html>

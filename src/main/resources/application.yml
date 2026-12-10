@@ -1,0 +1,60 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: opspilot
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opspilot}
+    username: ${DB_USERNAME:opspilot}
+    password: ${DB_PASSWORD:opspilot}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by Flyway (src/main/resources/db/migration).
+      # Set JPA_DDL_AUTO=validate to make Hibernate double-check the schema at startup.
+      ddl-auto: ${JPA_DDL_AUTO:none}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+opspilot:
+  jwt:
+    # DEV-ONLY default. Always override JWT_SECRET outside local development (min. 32 chars).
+    secret: ${JWT_SECRET:opspilot-dev-only-secret-change-me-0123456789}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  duplicate:
+    window-minutes: ${DUPLICATE_WINDOW_MINUTES:30}
+  sla:
+    check-interval-seconds: 30
+    escalation-interval-minutes: 30
+    max-escalation-level: 3
+  simulation:
+    # When true, a random failure alert is generated every interval-seconds.
+    enabled: ${SIMULATION_ENABLED:false}
+    interval-seconds: ${SIMULATION_INTERVAL_SECONDS:90}
+  seed:
+    # Creates demo users and demo incidents on first start (only when the users table is empty).
+    enabled: ${SEED_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:8080,http://localhost:3000}

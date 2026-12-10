@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts - OpsPilot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/opspilot.css" rel="stylesheet">
+</head>
+<body class="op-hidden" data-page="alerts" data-title="Alerts" data-roles="">
+<div id="page-content">
+<div class="op-page-h"><div><h2>Alert management</h2><div class="text-muted">Incoming alerts, duplicate correlation and the test alert generator</div></div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-primary btn-sm d-none" id="btnCustom"><i class="fa-solid fa-paper-plane me-1"></i>Send custom alert</button></div></div>
+<div class="row g-3">
+  <div class="col-12 d-none" id="simWrap"><div class="op-card"><div class="op-card-h"><span>Test alert generator</span></div><div class="op-card-b">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5"><label class="form-label">Failure scenario</label><select class="form-select" id="simScenario"></select></div>
+      <div class="col-md-2"><label class="form-label">Repeat</label><input type="number" min="1" max="10" value="1" class="form-control" id="simCount"></div>
+      <div class="col-md-5 d-flex gap-2"><button class="btn btn-primary" id="simRun"><i class="fa-solid fa-bolt me-1"></i>Fire alert(s)</button></div>
+    </div>
+    <div class="small text-muted mt-2">Repeating the same scenario demonstrates duplicate detection: the first alert opens an incident, the following ones are linked to it. A different scenario opens a separate incident.</div>
+    <div id="simResult" class="mt-3"></div></div></div></div>
+  <div class="col-12">
+    <div class="op-card">
+      <div class="op-filter">
+        <div style="flex:2;min-width:200px"><label class="form-label">Search</label><input class="form-control" id="fSearch" placeholder="Description or alert id..."></div>
+        <div><label class="form-label">Service</label><select class="form-select" id="fService"></select></div>
+        <div><label class="form-label">Category</label><select class="form-select" id="fCategory"></select></div>
+        <div><label class="form-label">Severity</label><select class="form-select" id="fSeverity"></select></div>
+        <div><label class="form-label">From</label><input type="date" class="form-control" id="fFrom"></div>
+        <div><label class="form-label">To</label><input type="date" class="form-control" id="fTo"></div>
+        <div><button class="btn btn-light" id="fClear">Clear</button></div>
+      </div>
+      <div class="table-responsive"><table class="table op-table"><thead><tr><th>Time</th><th>Alert</th><th>Service</th><th>Category</th><th>Severity</th><th>Description</th><th>Source</th><th>Incident</th></tr></thead><tbody id="body"></tbody></table></div>
+      <div id="pager"></div>
+    </div>
+  </div>
+  <div class="col-12"><div class="op-card"><div class="op-card-h"><span>Alert ingestion API</span></div><div class="op-card-b"><p class="small text-muted">Monitoring tools send alerts with a bearer token of an ADMIN or ENGINEER account (get one from <code>POST /api/auth/login</code>).</p>
+<pre class="op-code">curl -X POST http://localhost:8080/api/alerts \
+  -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" \
+  -d '{"serviceName":"Payment Gateway API","category":"API","severity":"CRITICAL",
+       "description":"Payment API unavailable","sourceSystem":"Prometheus",
+       "metadata":{"host":"pay-node-3"}}'</pre></div></div></div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/incident-actions.js"></script>
+<script src="js/alerts.js"></script>
+</body>
+</html>

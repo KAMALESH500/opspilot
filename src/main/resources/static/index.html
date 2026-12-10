@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations overview - OpsPilot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/opspilot.css" rel="stylesheet">
+</head>
+<body class="op-hidden" data-page="overview" data-title="Operations overview" data-roles="ADMIN,VIEWER">
+<div id="page-content">
+<div class="op-page-h"><div><h2>Operations overview</h2><div class="text-muted">Live incident and service statistics</div></div><div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-secondary btn-sm" id="btnRefresh"><i class="fa-solid fa-rotate me-1"></i>Refresh</button><button class="btn btn-primary btn-sm d-none" id="btnNew"><i class="fa-solid fa-plus me-1"></i>New incident</button></div></div>
+<div class="row g-3 mb-3" id="kpis"></div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-8"><div class="op-card"><div class="op-card-h"><span>Incident trend (last 14 days)</span></div><div class="op-card-b"><div class="op-chart"><canvas id="chTrend"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="op-card"><div class="op-card-h"><span>Priority distribution</span></div><div class="op-card-b"><div class="op-chart"><canvas id="chPriority"></canvas></div></div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="op-card"><div class="op-card-h"><span>Incident status</span></div><div class="op-card-b"><div class="op-chart"><canvas id="chStatus"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="op-card"><div class="op-card-h"><span>Incidents by category</span></div><div class="op-card-b"><div class="op-chart"><canvas id="chCategory"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="op-card"><div class="op-card-h"><span>Team workload (open vs capacity)</span></div><div class="op-card-b"><div class="op-chart"><canvas id="chTeams"></canvas></div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-7"><div class="op-card"><div class="op-card-h"><span>Service health</span><a href="services.html" class="small">All services</a></div><div class="p-0"><div class="table-responsive"><table class="table op-table"><thead><tr><th>Service</th><th>Category</th><th>Health</th><th style="min-width:150px">Availability</th><th>Active alerts</th><th>Last check</th></tr></thead><tbody id="healthBody"></tbody></table></div></div></div></div>
+  <div class="col-xl-5"><div class="op-card"><div class="op-card-h"><span>Recent incident activity</span><a href="incidents.html" class="small">All incidents</a></div><div class="op-card-b"><ul class="op-timeline" id="activity"></ul></div></div></div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/incident-actions.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
